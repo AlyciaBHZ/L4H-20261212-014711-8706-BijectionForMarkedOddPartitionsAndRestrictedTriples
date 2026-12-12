@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014711-8706-BijectionForMarkedOddPartitionsAndRestrictedTriples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Construct an explicit bijection from dotted Young diagrams with odd row lengths to ordered triples $(\\alpha,\\beta,\\gamma)$ of partitions satisfying the following conditions.\n\n- The parts of $\\alpha$ are distinct.\n- Every part of $\\beta$ is congruent to $2$ modulo $4$. Repetitions are allowed.\n- The parts of $\\gamma$ are distinct and each is congruent to $3$ modulo $6$.\n\nThe bijection must preserve weight. For every nonnegative integer $n$, the diagrams of size $n$ must correspond exactly to the triples with $|\\alpha|+|\\beta|+|\\gamma|=n$. Give the map on the diagrams and its inverse on the triples.",
+          "title": "A weight-preserving bijection from marked odd partitions to restricted partition triples",
+          "value": "The bijection explains the triple product for marked odd partitions by a reversible correspondence on the diagrams and their marks."
+        },
+        "zh": {
+          "statement": "构造一个显式双射，将行长均为奇数的带点杨图对应到满足以下条件的有序分拆三元组 $(\\alpha,\\beta,\\gamma)$。\n\n- $\\alpha$ 的部件两两不同。\n- $\\beta$ 的每个部件模 $4$ 余 $2$，允许重复。\n- $\\gamma$ 的部件两两不同，且每个部件模 $6$ 余 $3$。\n\n双射须保持重量。对每个非负整数 $n$，大小为 $n$ 的杨图恰好对应于满足 $|\\alpha|+|\\beta|+|\\gamma|=n$ 的三元组。给出从杨图出发的映射，以及从三元组出发的逆映射。",
+          "title": "带标记奇部件分拆与受限分拆三元组之间的保重量双射",
+          "value": "这个双射在杨图及其标记上给出可逆对应，从而为带标记奇部件分拆的三因子生成函数提供组合解释。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "Section Five, page nineteen, paragraph immediately following Proposition Five dot Six. See also the closing paragraph of Section Six on page twenty.",
+        "path": "README.md",
+        "prior_credit": "Yaqubi and Mirzavaziri prove the counting identity in Proposition Five dot Six by generating functions and leave the explicit correspondence for future work. They identify the bijection of Chen, Ji, Jin, and Shen for unrestricted marked partitions as the model for the requested odd-part construction.",
+        "revision": "d61f29671f331ad9352ab253a89e10f5b44121f8",
+        "sha256": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de"
+      },
+      "state": "preparing",
+      "target_digest": "6dbf253acb007ff2f998ac7ab2cbc19b63edb273c65dbdd92e95bb95344e3722"
+    }
+  }
 }
