@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Construct an explicit bijection from dotted Young diagrams with odd row lengths to ordered triples $(\\alpha,\\beta,\\gamma)$ of partitions satisfying the following conditions.",
+      "id": "odd-row-domain",
+      "lean_fragment": "  let Diagram := List (ℕ × ℕ × ℕ)\n  let Triple := List ℕ × List ℕ × List ℕ\n  let validDiagram : Diagram → Prop := fun d =>\n    d.Pairwise (fun a b => a.1 > b.1) ∧\n      ∀ block ∈ d, block.1 % 2 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All parts are positive integers. In the dotted diagram, each nonempty block of equal rows contains exactly one marked row. A block of $m$ equal rows has $m$ different possible mark positions. The weight $|\\lambda|$ of a partition is the sum of its parts. The empty diagram and empty partitions are allowed.",
+      "id": "one-mark-per-block",
+      "lean_fragment": "  let diagramWeight : Diagram → ℕ := fun d =>\n    (d.map (fun block => block.1 * (block.2.1 + 1 + block.2.2))).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The parts of $\\alpha$ are distinct.",
+      "id": "distinct-first-component",
+      "lean_fragment": "    t.1.Pairwise (fun a b => a > b) ∧\n      (∀ a ∈ t.1, 0 < a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Every part of $\\beta$ is congruent to $2$ modulo $4$. Repetitions are allowed.",
+      "id": "second-component-residue",
+      "lean_fragment": "      t.2.1.Pairwise (fun a b => a ≥ b) ∧\n      (∀ b ∈ t.2.1, b % 4 = 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- The parts of $\\gamma$ are distinct and each is congruent to $3$ modulo $6$.",
+      "id": "third-component-residue-and-distinctness",
+      "lean_fragment": "      t.2.2.Pairwise (fun a b => a > b) ∧\n      (∀ c ∈ t.2.2, c % 6 = 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bijection must preserve weight. For every nonnegative integer $n$, the diagrams of size $n$ must correspond exactly to the triples with $|\\alpha|+|\\beta|+|\\gamma|=n$. Give the map on the diagrams and its inverse on the triples.",
+      "id": "preservation-of-weight",
+      "lean_fragment": "  let diagramWeight : Diagram → ℕ := fun d =>\n    (d.map (fun block => block.1 * (block.2.1 + 1 + block.2.2))).sum\n  let tripleWeight : Triple → ℕ := fun t => t.1.sum + t.2.1.sum + t.2.2.sum\n  ∃ (toTriple : Diagram → Triple) (toDiagram : Triple → Diagram),\n    Computable toTriple ∧ Computable toDiagram ∧\n      (∀ d : Diagram, validDiagram d →\n        validTriple (toTriple d) ∧\n          tripleWeight (toTriple d) = diagramWeight d ∧\n          toDiagram (toTriple d) = d) ∧\n      ∀ t : Triple, validTriple t →\n        validDiagram (toDiagram t) ∧\n          diagramWeight (toDiagram t) = tripleWeight t ∧\n          toTriple (toDiagram t) = t",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bijection must preserve weight. For every nonnegative integer $n$, the diagrams of size $n$ must correspond exactly to the triples with $|\\alpha|+|\\beta|+|\\gamma|=n$. Give the map on the diagrams and its inverse on the triples.",
+      "id": "computable-mutual-inverses",
+      "lean_fragment": "  ∃ (toTriple : Diagram → Triple) (toDiagram : Triple → Diagram),\n    Computable toTriple ∧ Computable toDiagram ∧\n      (∀ d : Diagram, validDiagram d →\n        validTriple (toTriple d) ∧\n          tripleWeight (toTriple d) = diagramWeight d ∧\n          toDiagram (toTriple d) = d) ∧\n      ∀ t : Triple, validTriple t →\n        validDiagram (toDiagram t) ∧\n          diagramWeight (toDiagram t) = tripleWeight t ∧\n          toTriple (toDiagram t) = t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d61f29671f331ad9352ab253a89e10f5b44121f8",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for computable maps in both directions between marked odd diagrams and the ordered triple of restricted partitions, with weight preserved and both composites equal to the identity on valid inputs.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri prove the counting identity by generating functions in Proposition Five dot Six and ask for the explicit odd-part bijection. They cite the unrestricted construction of Chen, Ji, Jin and Shen as the model.",
+      "motivation": "A reversible construction on the marked diagrams would give a combinatorial explanation of the three factors in their counting series.",
+      "statement": "Construct an explicit bijection from dotted Young diagrams with odd row lengths to ordered triples $(\\alpha,\\beta,\\gamma)$ of partitions satisfying the following conditions.\n\n- The parts of $\\alpha$ are distinct.\n- Every part of $\\beta$ is congruent to $2$ modulo $4$. Repetitions are allowed.\n- The parts of $\\gamma$ are distinct and each is congruent to $3$ modulo $6$.\n\nThe bijection must preserve weight. For every nonnegative integer $n$, the diagrams of size $n$ must correspond exactly to the triples with $|\\alpha|+|\\beta|+|\\gamma|=n$. Give the map on the diagrams and its inverse on the triples.",
+      "title": "A weight-preserving bijection from marked odd partitions to restricted partition triples"
+    },
+    "zh": {
+      "contribution": "目标要求在带标记奇行杨图与受限分拆有序三元组之间给出两个方向的可计算映射，保持总重量，并要求两个复合在各自的有效输入上都等于恒等映射。",
+      "credit": "Daniel Yaqubi 和 Madjid Mirzavaziri 在命题五点六中用生成函数证明等数关系，并提出构造奇行显式双射的问题。Chen、Ji、Jin 和 Shen 的不限制部件奇偶性的双射是原文援引的先例。",
+      "motivation": "直接在带标记杨图上给出可逆构造，可以为相应计数级数的三个因子提供组合解释。",
+      "statement": "构造一个显式双射，将行长均为奇数的带点杨图对应到满足以下条件的有序分拆三元组 $(\\alpha,\\beta,\\gamma)$。\n\n- $\\alpha$ 的部件两两不同。\n- $\\beta$ 的每个部件模 $4$ 余 $2$，允许重复。\n- $\\gamma$ 的部件两两不同，且每个部件模 $6$ 余 $3$。\n\n双射须保持重量。对每个非负整数 $n$，大小为 $n$ 的杨图恰好对应于满足 $|\\alpha|+|\\beta|+|\\gamma|=n$ 的三元组。给出从杨图出发的映射，以及从三元组出发的逆映射。",
+      "title": "带标记奇部件分拆与受限分拆三元组之间的保重量双射"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014711-8706-BijectionForMarkedOddPartitionsAndRestrictedTriples",
+  "review_scope": {
+    "boundary_cases": "The weight-zero diagram and triple are empty. A singleton odd block of multiplicity one has its only possible mark, and empty individual triple components remain valid at positive total weight.",
+    "correspondence": {
+      "conclusion": "Two computable maps must preserve validity and weight, and each composite must be the identity on the corresponding valid domain.",
+      "correspondence": "An occupied row length with a chosen mark is uniquely encoded by its length and the before and after counts. Canonical descending lists represent each ordinary partition uniquely. The two weight equalities restrict the global maps to every fiber in the counting proposition.",
+      "definitions": "A diagram is a decreasing list of occupied odd row lengths with two side counts for each designated row. An ordered triple is three canonically ordered lists of positive parts with the specified distinctness and residue restrictions.",
+      "hypotheses": "Each occupied odd length has exactly one marked occurrence. First and third parts are distinct, second parts may repeat, and the latter two components satisfy the respective residue restrictions.",
+      "reviewer": "site-review-6jp2qCmEcMpqXMdnTpUA-uo3lI9oNBr4W2R97GcGzsU",
+      "scope": "The independent odd-row construction is stated after the counting proof and repeated in the conclusion. The odd-part rank and the tuple crank are separate research directions, and Problem Six dot Five asks for equidistribution of a statistic on marked tuples.",
+      "source_statement": "In the paragraph after Proposition Five dot Six, Yaqubi and Mirzavaziri call for an explicit bijection from dotted Young diagrams with odd rows to the three kinds of partition specified there. Their closing paragraph in Section Six returns to that construction."
+    },
+    "dependencies": "The target uses Mathlib for basic natural arithmetic, list predicates, sums and computability. It takes no counting identity, prior theorem or conjecture as a hypothesis.",
+    "domains": "The inputs are finite lists over natural numbers and ordered triples of finite natural-number lists. The validity predicates select positive partitions and restrict only the sizes and orders required by the question.",
+    "nonvacuity": "The empty and singleton witnesses verify that both guarded laws have admissible inputs. A two-row block exhibits distinct mark positions, and a second component with repeated parts exhibits the weak ordering.",
+    "preparer": "site-publication-d61f29671f331ad9352ab253a89e10f5b44121f8",
+    "reviewer": "site-review-6jp2qCmEcMpqXMdnTpUA-uo3lI9oNBr4W2R97GcGzsU",
+    "source_sha256": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de",
+    "target_digest": "6dbf253acb007ff2f998ac7ab2cbc19b63edb273c65dbdd92e95bb95344e3722"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "Section Five, page nineteen, paragraph immediately following Proposition Five dot Six. See also the closing paragraph of Section Six on page twenty.",
+    "path": "README.md",
+    "prior_credit": "Yaqubi and Mirzavaziri prove the counting identity in Proposition Five dot Six by generating functions and leave the explicit correspondence for future work. They identify the bijection of Chen, Ji, Jin, and Shen for unrestricted marked partitions as the model for the requested odd-part construction.",
+    "revision": "d61f29671f331ad9352ab253a89e10f5b44121f8",
+    "sha256": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de"
+  },
+  "source_digest": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de",
+  "sources": {
+    "README.md": {
+      "sha256": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Diagram := List (ℕ × ℕ × ℕ)\n  let Triple := List ℕ × List ℕ × List ℕ\n  let validDiagram : Diagram → Prop := fun d =>\n    d.Pairwise (fun a b => a.1 > b.1) ∧\n      ∀ block ∈ d, block.1 % 2 = 1\n  let validTriple : Triple → Prop := fun t =>\n    t.1.Pairwise (fun a b => a > b) ∧\n      (∀ a ∈ t.1, 0 < a) ∧\n      t.2.1.Pairwise (fun a b => a ≥ b) ∧\n      (∀ b ∈ t.2.1, b % 4 = 2) ∧\n      t.2.2.Pairwise (fun a b => a > b) ∧\n      (∀ c ∈ t.2.2, c % 6 = 3)\n  let diagramWeight : Diagram → ℕ := fun d =>\n    (d.map (fun block => block.1 * (block.2.1 + 1 + block.2.2))).sum\n  let tripleWeight : Triple → ℕ := fun t => t.1.sum + t.2.1.sum + t.2.2.sum\n  ∃ (toTriple : Diagram → Triple) (toDiagram : Triple → Diagram),\n    Computable toTriple ∧ Computable toDiagram ∧\n      (∀ d : Diagram, validDiagram d →\n        validTriple (toTriple d) ∧\n          tripleWeight (toTriple d) = diagramWeight d ∧\n          toDiagram (toTriple d) = d) ∧\n      ∀ t : Triple, validTriple t →\n        validDiagram (toDiagram t) ∧\n          diagramWeight (toDiagram t) = tripleWeight t ∧\n          toTriple (toDiagram t) = t\n",
+    "state": "preparing",
+    "target_digest": "6dbf253acb007ff2f998ac7ab2cbc19b63edb273c65dbdd92e95bb95344e3722"
+  },
+  "target_id": "proposition"
+}

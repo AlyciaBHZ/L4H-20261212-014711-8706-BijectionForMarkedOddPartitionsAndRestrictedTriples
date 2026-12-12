@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An absent length contributes no entry. The empty list satisfies both conditions, and one odd block is admissible.",
+      "clause": "odd-row-domain",
+      "conclusion": "The source domain is exactly the valid diagram lists appearing as input to the forward construction.",
+      "definitions": "A list entry represents all rows of one length, and its two remaining natural coordinates count rows on either side of the mark.",
+      "dependencies": "The representation uses finite lists, natural-number pairs and residues from Mathlib, with no premise about the number of diagrams.",
+      "hypotheses": "The pairwise strict decrease gives one entry per occupied length. Remainder one modulo two makes every represented length positive and odd.",
+      "nonvacuity": "A list containing a single row of length one, with zero rows before and after its mark, is a valid nonempty input.",
+      "quantifiers": "The forward obligation ranges over every finite dotted diagram whose row lengths are odd, at every total weight.",
+      "scope_and_credit": "Section Two defines the marked odd diagrams, and Yaqubi and Mirzavaziri use that domain in their question after Proposition Five dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity one permits only the pair of zero side counts. A length absent from the list contributes neither a mark nor weight.",
+      "clause": "one-mark-per-block",
+      "conclusion": "A block of any positive multiplicity has exactly the source's choices, one for each possible position of its marked row.",
+      "definitions": "The second and third coordinates count the rows before and after the mark. Adding those counts and one gives the multiplicity.",
+      "dependencies": "The weight definition counts the marked row once and uses the same natural side counts that encode the position.",
+      "hypotheses": "Both side counts are natural numbers. Each occupied length is listed once by the strict order on the first coordinates.",
+      "nonvacuity": "At multiplicity two, the side counts zero and one or one and zero encode different marks at the same weight.",
+      "quantifiers": "For every occupied row length, the representation specifies exactly one marked row among all occurrences of that length.",
+      "scope_and_credit": "Section Two and Figure One supply the designated-row convention for this independent construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is allowed. A singleton positive part satisfies strict decrease because it has no pair of entries.",
+      "clause": "distinct-first-component",
+      "conclusion": "Every first component allowed by Proposition Five dot Six has exactly one such canonical list.",
+      "definitions": "The first projection is a partition in strictly decreasing list form, so equal parts cannot occur.",
+      "dependencies": "Pairwise order, natural positivity and list membership express the full restriction on this component.",
+      "hypotheses": "Strict pairwise decrease and a separate universal positivity test encode ordinary partitions into distinct positive parts.",
+      "nonvacuity": "The list with parts four and one in descending order gives an admissible nonempty first component.",
+      "quantifiers": "The first component of every valid ordered triple is subject to these two conditions, and positivity applies to each part.",
+      "scope_and_credit": "Yaqubi and Mirzavaziri specify distinct parts in the first component of Proposition Five dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty second list passes both predicates. Each repeated copy is counted in its list sum.",
+      "clause": "second-component-residue",
+      "conclusion": "The second component is exactly an ordinary partition into parts congruent to two modulo four.",
+      "definitions": "The second component is the first projection of the tail pair and is represented by a weakly decreasing sequence of parts.",
+      "dependencies": "The list order uses the weak inequality and the part test uses natural-number remainder modulo four.",
+      "hypotheses": "Remainder two modulo four implies positivity. Weak decrease permits repeated occurrences of any allowed part.",
+      "nonvacuity": "A second list containing two copies of the part two is valid and demonstrates the allowed repetition.",
+      "quantifiers": "Every member of the second list must have residue two modulo four for every valid triple.",
+      "scope_and_credit": "The second component is the one specified by the residue condition in Proposition Five dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty third list is allowed. A repeated copy of part three would fail strict decrease even though its residue is allowed.",
+      "clause": "third-component-residue-and-distinctness",
+      "conclusion": "The third component is exactly a partition into distinct parts congruent to three modulo six.",
+      "definitions": "The third projection of the represented tuple is a partition written in strictly decreasing canonical order.",
+      "dependencies": "The only component restrictions are strict pairwise order and the natural-number remainder test.",
+      "hypotheses": "Remainder three modulo six already ensures positivity. Strict pairwise decrease excludes repeated parts.",
+      "nonvacuity": "A third list containing nine followed by three satisfies both the order and residue conditions.",
+      "quantifiers": "Every member of the third list has residue three modulo six, with strict ordering required throughout the list.",
+      "scope_and_credit": "The third component takes its two restrictions from Yaqubi and Mirzavaziri's Proposition Five dot Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero each valid nonempty list would contain a positive part, so the empty diagram and all-empty triple are the only possibilities.",
+      "clause": "preservation-of-weight",
+      "conclusion": "The forward map stays within the original total weight and the inverse stays within the same total in the opposite direction.",
+      "definitions": "Diagram weight sums each length multiplied by its multiplicity. Triple weight adds the sums of the three component lists.",
+      "dependencies": "The list sums and the block multiplicity formula recover the partition weights used in the source.",
+      "hypotheses": "The equalities are imposed on the valid encodings. All parts and both sums use natural numbers.",
+      "nonvacuity": "The singleton diagram of row length one and the triple with only the first part one witness the two weight-one sets.",
+      "quantifiers": "The same functions preserve weight for every valid diagram and every valid triple, so they restrict to each nonnegative total.",
+      "scope_and_credit": "Proposition Five dot Six fixes each total and proves equality of counts. The post-proposition question requests the corresponding construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-weight pair is included. Arbitrary computable extension on invalid encodings leaves the laws on valid inputs intact.",
+      "clause": "computable-mutual-inverses",
+      "conclusion": "The maps preserve validity and their two composites are identities there, giving one explicit correspondence across all weights.",
+      "definitions": "The forward function has diagrams as input and triples as output. The inverse has the opposite types, using the same finite encodings.",
+      "dependencies": "Computability and the two composition equations encode the requested construction and its inverse independently of cardinality equality.",
+      "hypotheses": "Both functions are computable on their encoded types. The two implications impose their mathematical laws on the valid inputs.",
+      "nonvacuity": "Empty inputs and valid singleton inputs make both universal implications apply to actual objects.",
+      "quantifiers": "The two maps are existentially quantified once. Each validity, weight and inverse law is universal over its own valid input type.",
+      "scope_and_credit": "The authors pose this odd-row analogue of the unrestricted Chen, Ji, Jin and Shen bijection in the paragraph after Proposition Five dot Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce7d749eb628a84fce4e278554626260fc5c07a3af61183770e5e39ee5428f74",
+  "repository": "lean4human/L4H-20261212-014711-8706-BijectionForMarkedOddPartitionsAndRestrictedTriples",
+  "reviewer_operation": "site-review-6jp2qCmEcMpqXMdnTpUA-uo3lI9oNBr4W2R97GcGzsU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Two on page two fixes the marked-row convention, and Proposition Five dot Six on page nineteen fixes both partition classes and the total weight. The next paragraph asks for the odd-row explicit correspondence, and the closing paragraph on page twenty restates it. The clauses account for the domain and the mark, all three partition restrictions, total weight for every nonnegative size, and computable maps with both inverse laws. The paragraph also mentions the rank question, and the conclusion separately mentions the tuple crank.",
+  "source_digest": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de",
+  "target_id": "proposition"
+}
