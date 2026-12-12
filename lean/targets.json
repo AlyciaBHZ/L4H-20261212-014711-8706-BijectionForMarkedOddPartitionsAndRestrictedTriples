@@ -24,6 +24,30 @@
           "value": "这个双射在杨图及其标记上给出可逆对应，从而为带标记奇部件分拆的三因子生成函数提供组合解释。"
         }
       },
+      "review": {
+        "boundary_cases": "The weight-zero diagram and triple are empty. A singleton odd block of multiplicity one has its only possible mark, and empty individual triple components remain valid at positive total weight.",
+        "correspondence": {
+          "conclusion": "Two computable maps must preserve validity and weight, and each composite must be the identity on the corresponding valid domain.",
+          "correspondence": "An occupied row length with a chosen mark is uniquely encoded by its length and the before and after counts. Canonical descending lists represent each ordinary partition uniquely. The two weight equalities restrict the global maps to every fiber in the counting proposition.",
+          "definitions": "A diagram is a decreasing list of occupied odd row lengths with two side counts for each designated row. An ordered triple is three canonically ordered lists of positive parts with the specified distinctness and residue restrictions.",
+          "hypotheses": "Each occupied odd length has exactly one marked occurrence. First and third parts are distinct, second parts may repeat, and the latter two components satisfy the respective residue restrictions.",
+          "reviewer": "site-review-6jp2qCmEcMpqXMdnTpUA-uo3lI9oNBr4W2R97GcGzsU",
+          "scope": "The independent odd-row construction is stated after the counting proof and repeated in the conclusion. The odd-part rank and the tuple crank are separate research directions, and Problem Six dot Five asks for equidistribution of a statistic on marked tuples.",
+          "source_statement": "In the paragraph after Proposition Five dot Six, Yaqubi and Mirzavaziri call for an explicit bijection from dotted Young diagrams with odd rows to the three kinds of partition specified there. Their closing paragraph in Section Six returns to that construction."
+        },
+        "dependencies": "The target uses Mathlib for basic natural arithmetic, list predicates, sums and computability. It takes no counting identity, prior theorem or conjecture as a hypothesis.",
+        "domains": "The inputs are finite lists over natural numbers and ordered triples of finite natural-number lists. The validity predicates select positive partitions and restrict only the sizes and orders required by the question.",
+        "evidence": {
+          "audit_sha256": "9ac0ed11cb46ca6306c28dd43a881d98ebabaa11c4d185f92b75f7af1e61093f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce7d749eb628a84fce4e278554626260fc5c07a3af61183770e5e39ee5428f74"
+        },
+        "nonvacuity": "The empty and singleton witnesses verify that both guarded laws have admissible inputs. A two-row block exhibits distinct mark positions, and a second component with repeated parts exhibits the weak ordering.",
+        "preparer": "site-publication-d61f29671f331ad9352ab253a89e10f5b44121f8",
+        "reviewer": "site-review-6jp2qCmEcMpqXMdnTpUA-uo3lI9oNBr4W2R97GcGzsU",
+        "source_sha256": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de",
+        "target_digest": "6dbf253acb007ff2f998ac7ab2cbc19b63edb273c65dbdd92e95bb95344e3722"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "d61f29671f331ad9352ab253a89e10f5b44121f8",
         "sha256": "85c1665b2c7c9af712f224f827ea8dac347c84c08f7d690ceb058a6f7c6c05de"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6dbf253acb007ff2f998ac7ab2cbc19b63edb273c65dbdd92e95bb95344e3722"
     }
   }
